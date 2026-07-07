@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<title>深海尋寶：蛇紋石的秘密力量</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Chiron+Sung+HK:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- 頂部進度列 -->
+<header id="topbar">
+  <div id="stage-dots">
+    <span class="dot" data-stage="start">🏠</span>
+    <span class="dot" data-stage="level1">💧</span>
+    <span class="dot" data-stage="level2">⛰️</span>
+    <span class="dot" data-stage="level3">🔥</span>
+    <span class="dot" data-stage="ar">📱</span>
+    <span class="dot" data-stage="complete">🏆</span>
+  </div>
+  <button id="info-btn" title="給師長看的科學說明">ℹ️ 給師長看</button>
+</header>
+
+<main id="app">
+
+  <!-- 0. 起始畫面 -->
+  <section class="screen active" id="screen-start">
+    <div class="card intro-card">
+      <div class="mascot">🐬</div>
+      <h1>深海尋寶<br><span class="accent">蛇紋石的秘密力量</span></h1>
+      <p class="subtitle">花蓮深層海洋水 ✕ 蛇紋石 3D AR 大冒險</p>
+      <button class="btn-primary" data-goto="story">開始冒險 🚀</button>
+    </div>
+  </section>
+
+  <!-- 0.5 故事介紹 -->
+  <section class="screen" id="screen-story">
+    <div class="card">
+      <div class="mascot">🐳</div>
+      <h2>小小科學家，任務開始！</h2>
+      <p class="story-text">
+        在花蓮外海很深很深的地方，藏著特別乾淨、充滿礦物質的「<b>深層海洋水</b>」。<br><br>
+        而花蓮的山裡，有一種遠古海洋板塊變身而成的礦石，叫做「<b>蛇紋石</b>」。<br><br>
+        科學家發現：如果讓深層海洋水裡的<b>微量元素</b>跟微米等級的蛇紋石粉末「合體」，
+        蛇紋石就能發出更強的<b>遠紅外線能量</b>！<br><br>
+        今天，你要完成 3 個任務，把蛇紋石的能量值衝到 <b>0.95</b> 以上，
+        最後用手機 AR 把你的能量結晶帶到現實世界！
+      </p>
+      <button class="btn-primary" data-goto="level1">前往深海抽水站 💧</button>
+    </div>
+  </section>
+
+  <!-- 1. 深海抽水站 -->
+  <section class="screen" id="screen-level1">
+    <div class="card wide">
+      <h2>任務一：深海抽水站 💧</h2>
+      <p class="hint">拖曳滑桿，把抽水管放到 <b>200 公尺</b> 以下，抽取真正的「深層海洋水」！</p>
+
+      <div class="ocean-wrap">
+        <div class="ocean-viz" id="ocean-viz">
+          <div class="zone-label" id="zone-label">透光層 0m</div>
+          <div class="depth-pipe" id="depth-pipe"></div>
+        </div>
+        <input type="range" id="depth-slider" min="0" max="1000" value="0" step="10" orient="vertical" />
+      </div>
+
+      <button class="btn-primary" id="btn-pump" disabled>抽取深層海洋水！</button>
+
+      <div class="chip-row" id="element-chips"></div>
+
+      <div class="quiz-box" id="quiz1"></div>
+
+      <button class="btn-primary" id="btn-to-level2" disabled data-goto="level2">前往蛇紋石工廠 ⛰️</button>
+    </div>
+  </section>
+
+  <!-- 2. 蛇紋石微觀工廠 -->
+  <section class="screen" id="screen-level2">
+    <div class="card wide">
+      <h2>任務二：蛇紋石微觀工廠 ⛰️</h2>
+      <p class="hint">點一下下方的礦物元素卡片，把它們「餵」給蛇紋石的微觀結構，讓它活化發光！</p>
+      <div class="canvas-wrap">
+        <canvas id="canvas-level2"></canvas>
+        <div class="progress-label">活化進度 <span id="activation-pct">0%</span></div>
+      </div>
+      <div class="chip-row" id="feed-chips"></div>
+      <button class="btn-primary" id="btn-to-level3" disabled data-goto="level3">前往遠紅外線檢測站 🔥</button>
+    </div>
+  </section>
+
+  <!-- 3. 遠紅外線檢測站 -->
+  <section class="screen" id="screen-level3">
+    <div class="card wide">
+      <h2>任務三：遠紅外線檢測站 🔥</h2>
+      <p class="hint">看看蛇紋石活化後，遠紅外線發射率能不能衝破 <b>0.95</b>！</p>
+
+      <div class="gauge-row">
+        <svg id="gauge" viewBox="0 0 200 120" width="260" height="160">
+          <path d="M20,110 A80,80 0 0,1 180,110" fill="none" stroke="#dfeef5" stroke-width="16" stroke-linecap="round"/>
+          <path id="gauge-arc" d="M20,110 A80,80 0 0,1 180,110" fill="none" stroke="#ff8c42" stroke-width="16" stroke-linecap="round" stroke-dasharray="251.2" stroke-dashoffset="251.2"/>
+          <line id="gauge-target" x1="100" y1="110" x2="100" y2="110" stroke="#2c7da0" stroke-width="2" stroke-dasharray="3,3"/>
+          <text x="100" y="95" text-anchor="middle" id="gauge-value" font-size="26" font-weight="800" fill="#013a63">0.00</text>
+          <text x="100" y="112" text-anchor="middle" font-size="10" fill="#5a7a8c">目標 &gt; 0.95</text>
+        </svg>
+        <div class="canvas-wrap small">
+          <canvas id="canvas-level3"></canvas>
+        </div>
+      </div>
+
+      <button class="btn-secondary" id="btn-thermal">🌡️ 切換熱像儀模式</button>
+      <div id="level3-result"></div>
+
+      <button class="btn-primary" id="btn-to-ar" disabled data-goto="ar">用 AR 帶回現實世界 📱</button>
+      <button class="btn-secondary" id="btn-back-level2" data-goto="level2">回蛇紋石工廠加元素</button>
+    </div>
+  </section>
+
+  <!-- 4. AR 放大鏡 -->
+  <section class="screen" id="screen-ar">
+    <div class="card wide">
+      <h2>任務四：AR 放大鏡 📱</h2>
+      <p class="hint">按下按鈕開啟手機相機，把你的「活化蛇紋石能量結晶」放到現實世界裡！</p>
+      <button class="btn-primary" id="btn-start-camera">開啟相機 AR 📷</button>
+      <p class="fallback-note" id="ar-fallback" style="display:none;"></p>
+
+      <div id="ar-stage">
+        <video id="ar-video" autoplay playsinline muted></video>
+        <canvas id="canvas-ar"></canvas>
+      </div>
+      <p class="hint small">單指拖曳：旋轉結晶／雙指縮放：改變大小</p>
+      <button class="btn-secondary" id="btn-snapshot" style="display:none;">📸 拍照留念</button>
+      <div id="snapshot-result"></div>
+
+      <button class="btn-primary" data-goto="complete">完成任務，領取證書 🏆</button>
+    </div>
+  </section>
+
+  <!-- 5. 完成 -->
+  <section class="screen" id="screen-complete">
+    <div class="card intro-card">
+      <div class="mascot">🏆</div>
+      <h2>恭喜完成任務！</h2>
+      <div class="cert" id="certificate">
+        <h3>小小蛇紋石博士 證書</h3>
+        <p id="cert-name">姓名：______________</p>
+        <p>已學會：深層海洋水微量元素 ✕ 蛇紋石微觀結構 ✕ 遠紅外線發射率</p>
+        <p>最終能量值：<span id="cert-score">0.00</span></p>
+      </div>
+      <input type="text" id="name-input" placeholder="輸入你的名字" maxlength="12" />
+      <button class="btn-primary" id="btn-restart" data-goto="start">再玩一次 🔁</button>
+    </div>
+  </section>
+
+</main>
+
+<!-- 給師長看的科學說明 modal -->
+<div id="info-modal" class="modal-overlay">
+  <div class="modal-box">
+    <button class="modal-close" id="info-close">✕</button>
+    <h3>給師長 / 教師的科學說明</h3>
+    <div class="modal-text">
+      <p><b>深層海洋水（Deep Ocean Water, DOW）</b>：一般指從水深 200 公尺以下抽取的海水，該深度陽光無法穿透（無光層），水溫穩定、低溫、潔淨，且含有豐富的礦物質與微量元素（如鎂、鈣、鉀、硒、鋅、鍶等）。花蓮外海因海底地形陡降，是台灣重要的深層海洋水產區。</p>
+      <p><b>蛇紋石（Serpentine）</b>：主要成分為含水的鎂矽酸鹽礦物（Mg₃Si₂O₅(OH)₄），是海洋地殼（橄欖岩）與海水長期反應「蛇紋石化」後形成的變質岩，花蓮豐田、西林一帶盛產蛇紋岩，也是台灣「豐田玉」的原料。</p>
+      <p><b>遠紅外線發射率</b>：材料在特定波段自然放射紅外線的能力，數值介於 0～1 之間，數值愈高代表放射效率愈好。材料學研究方向指出，將礦物微量元素摻入微米級蛇紋石粉體、改變其微觀晶格結構，可望提升其遠紅外線放射率。</p>
+      <p style="color:#c1440e;"><b>重要提醒：</b>本教材中「加入微量元素即可將發射率提升至 0.95 以上」是<b>為了教學設計而簡化、遊戲化的示意情境</b>，實際數值會因材料製程、檢測條件、儀器規格而異，並非放諸四海皆準的定律。教學目的在於讓學生理解「微觀結構的改變會影響材料的巨觀物理性質」這個科學概念，而非背誦特定數字。</p>
+    </div>
+  </div>
+</div>
+
+<canvas id="hidden-snapshot-canvas" style="display:none;"></canvas>
+
+<script async src="https://unpkg.com/es-module-shims@1.10.0/dist/es-module-shims.js"></script>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js"
+  }
+}
+</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
